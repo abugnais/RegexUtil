@@ -16,7 +16,7 @@ class RegexUtil {
     public static function findWords($text,$minLength = 1) {
         $regex = '/\w{' .  $minLength . ',}/u';
         preg_match_all($regex,$text,$matches);    
-        return $matches;
+        return $matches[0];
     }
     /*
      *  returns an array of valid urls found in the given text
@@ -59,7 +59,7 @@ class RegexUtil {
     public static function twitterNames($text) {
         $regex = '/@\w{1,15}/u';
         preg_match_all($regex,$text,$matches);
-        return $matches;
+        return $matches[0];
     }
     /*
      *  matches all the valid twitter hashtags in a given text
@@ -69,7 +69,7 @@ class RegexUtil {
     public static function hashtags($text) {
         $regex = '/#\w+/u';
         preg_match_all($regex,$text,$matches);
-        return $matches;  
+        return $matches[0];  
     }
     /*
      *  matches all the valid emails in a given text
@@ -78,8 +78,8 @@ class RegexUtil {
      */
     public static function findEmails($text) {
         $regex = ";[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?;ui";
-        preg_match_all("$regex",$text,$matches);
-        return $matches;
+        preg_match_all($regex,$text,$matches);
+        return $matches[0];
     }
     /*
      *  matches all the integers in a given text
@@ -92,7 +92,7 @@ class RegexUtil {
         if($minLength > $maxLength) $maxLength = '';
         $regex = '/\d{' . $minLength . ',' . $maxLength . '}/u';
         preg_match_all($regex,$text,$matches);
-        return $matches;
+        return array_filter($matches[0], 'strlen');
     }
     /*
      *  Removes extra spaces from the given text
@@ -118,7 +118,7 @@ class RegexUtil {
         $regex .= $digit        ? '(?=.+\d)'         : '';
         $regex .= $upperCase    ? '(?=.+[A-Z])'      : '';
         $regex .= $symbol       ? '(?=.+\W+)'        : '';
-        $regex = "/^$regex$/u";
+        $regex = "/^$regex.*$/u";
         return preg_match($regex,$text);
     }
     /*
